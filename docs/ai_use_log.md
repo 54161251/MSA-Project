@@ -319,3 +319,29 @@ offline evaluation 100% with 0 unsafe answers (2 new cases), every changed page 
 Streamlit's test harness against a running API. Not checked with Claude connected, and the
 pages were not looked at in a real browser. These touch R2, R3 and R6 code; those owners
 should review the pull request.
+
+## 2026-11-08 and 2026-11-11: R4 merge, review and fixes (Claude Opus 5.5, chat session; R4, Jad)
+
+**Nov 8.** Claude checked the R4 package against `main` before the merge (no file conflicts, all
+files compile, every import exists on `main`) and gave the commit steps. R4 merged as PR #3
+(26 files, about 2,140 lines, 13 tests); CI passed.
+
+**Nov 11.** Jad asked Claude to review and retest R4 against the fully merged system and fix what
+it found, without touching other roles' files. Claude could not install the dependencies in its
+sandbox, so it checked CI on `main` (164 passed), ran R4's offline logic on all 11 machines with
+the database stubbed out, and ran Review's own code on the bandsaw, table saw, laser and drill
+drafts. Found and fixed:
+* "Never: metal with the wood blade" banned wood on the bandsaw (and taught it in the quiz) but
+  not metal; rules now use the line's subject, and "metal" covers all metals.
+* Staff notes under headings like "House rules" were dropped; they now reach the SOP, training
+  guide, quiz and material rules, and win over the manual.
+* Restarting a quiz drew new questions (preview the bank, dodge the retake wait); it now resumes.
+* Quiz banks could lack operation or emergency questions; banks and draws now cover every kind.
+* Spec extraction crashed on confidences like "high"; mm footprints were read as metres;
+  "Kestrel 10" matched the TS10 manual; ids could break URLs; bad uploads gave a 500.
+
+**How it was checked.** 21 offline checks and the Review simulation passed before pushing.
+Footprints, E12 escalations and SOP drafts were unchanged on all 11 machines. Six new database
+tests were added to `tests/agents/test_intake.py` and `tests/agents/test_quiz.py`
+(branch `r4/improvements`, 8 R4-only files); later full-suite runs on `main` include them
+(291 passed, 2026-11-24). Not run with a real model.
