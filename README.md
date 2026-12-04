@@ -208,5 +208,34 @@ Create a branch for each change and open a pull request against `main`. Run `pyt
 
 ## AI use
 
-This code base was generated with Claude (Anthropic) and split into one branch per role.
-See `docs/ai_use_log.md` for what was generated, what was checked and the mistakes found.
+We used AI tools throughout the project, with the instructor's approval. Every teammate is
+responsible for reviewing, testing and being able to explain the code in their own role.
+
+**What AI was used for**
+* **First build.** Claude (Anthropic) generated the first version of the code base from the
+  team's outline and working rules. This covered the platform, safety tools, all ten agents, the
+  fictional makerspace and its invented manuals, the dashboard, the tests and the evaluation
+  suites. The code was then split into one branch per role.
+* **Reviews and fixes.** Each role then reviewed and improved its part in chat sessions, mostly
+  with Claude (Sonnet 5.5, Opus 5.5 and Fable 5.2). DeepSeek V4.1 Flash in Cursor was used for
+  the safety-rule review, and Codex (OpenAI) for importing one role package into the repository.
+* **Inside the app.** The running system can call Claude (`claude-sonnet-5-5` by default) or any
+  model with an OpenAI-style API. The model only drafts, summarises and searches. Safety
+  decisions are made by fixed rules in the code and approved by staff. Every LLM step has an
+  offline fallback, so the app and the tests also run without a model.
+
+**How AI output was checked**
+* Automated tests, lint and the four evaluation suites run on every change (see `eval/README.md`).
+* Teammates ran the app themselves as members and as staff. This found problems the tests had
+  missed, which were then fixed and turned into new test cases.
+* Commits made with AI help list the AI as co-author, and pull requests are reviewed by a
+  teammate before they are merged.
+
+**Limits.** AI output contained real mistakes, such as wrong test expectations, rules that were
+too strict or too loose, and code that crashed. These are recorded in the log. The safety values
+in the rule files are placeholders and have not been reviewed by a safety professional. The
+offline evaluation suites were improved using their own failures, so they are no longer a
+held-out test.
+
+See `docs/ai_use_log.md` for a dated entry per role, with the tool used, what it produced, what
+was changed and the mistakes found.
